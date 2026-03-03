@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Musiqiy Player</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="player-wrapper">
+  <div class="player">
+
+    
+    <div class="upload-zone" id="uploadZone">
+      <div class="upload-icon">🎵</div>
+      <div class="upload-text">MP3 / WAV fayllarni shu yerga tashlang</div>
+      <div class="upload-sub">yoki</div>
+      <label class="upload-btn" for="fileInput">Fayllarni tanlang</label>
+      <input type="file" id="fileInput" accept="audio/*" multiple hidden>
+    </div>
+
+    
+    <div class="album-art-container">
+      <div class="album-art" id="albumArt">
+        <div class="album-visual">
+          <div class="vinyl" id="vinyl"></div>
+        </div>
+        <div class="eq-bars" id="eqBars"></div>
+      </div>
+    </div>
+
+   
+    <div class="song-info">
+      <div class="song-title" id="songTitle">Qo'shiq yuklanmagan</div>
+      <div class="song-artist">— <span id="songArtist">Fayl tanlang</span></div>
+    </div>
+
+    
+    <div class="progress-section">
+      <div class="progress-bar-container" id="progressContainer">
+        <div class="progress-fill" id="progressFill">
+          <div class="progress-thumb"></div>
+        </div>
+      </div>
+      <div class="time-labels">
+        <span id="currentTime">0:00</span>
+        <span id="totalTime">0:00</span>
+      </div>
+    </div>
+
+    
+    <div class="controls">
+      <button class="ctrl-btn" id="shuffleBtn" title="Aralashtirish">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 3 21 3 21 8"/><polyline points="4 20 21 3"/>
+          <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+          <line x1="4" y1="4" x2="9" y2="9"/>
+        </svg>
+      </button>
+      <button class="ctrl-btn" id="prevBtn" title="Oldingi">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+      </button>
+      <button class="play-btn" id="playBtn" title="Ijro/To'xtat">
+        <svg id="playIcon" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="pauseIcon" viewBox="0 0 24 24" fill="white" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      </button>
+      <button class="ctrl-btn" id="nextBtn" title="Keyingi">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zm2-8.14 5.35 3.86L8 17.14V9.86zM16 6h2v12h-2z"/></svg>
+      </button>
+      <button class="ctrl-btn" id="repeatBtn" title="Takrorlash">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+          <polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+        </svg>
+      </button>
+    </div>
+
+    
+    <div class="volume-section">
+      <span class="vol-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+      </span>
+      <input type="range" id="volumeSlider" min="0" max="100" value="70">
+      <span class="vol-value" id="volValue">70</span>
+    </div>
+
+    
+    <div class="playlist">
+      <div class="playlist-header">
+        <span class="playlist-title">Playlist</span>
+        <span class="playlist-count" id="playlistCount">0 ta qo'shiq</span>
+      </div>
+      <div class="playlist-items" id="playlistItems">
+        <div class="empty-msg">Hali qo'shiq yo'q 🎶</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<audio id="audioEl"></audio>
+<script src="script.js"></script>
+</body>
+</html>
